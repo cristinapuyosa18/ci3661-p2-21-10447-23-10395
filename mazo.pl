@@ -35,6 +35,24 @@ error_mazo(poder_invalido(N, V)) :-
 error_mazo(atributo_invalido(N, V)) :-
     mostro(N, _, V, _), \+ atributo_valido(V).
 
+error_mazo(copias_invalidas(N, K)) :-
+    en_mazo(N, K), \+ (integer(K), K >= 1, K =< 3).
+
+error_mazo(repetida_en_mazo(N)) :-
+    en_mazo(N, _),
+    findall(1, en_mazo(N, _), Apariciones),
+    length(Apariciones, Cringe),
+    Cringe >= 2.
+
+error_mazo(desconocida(N)) :-
+    (en_mazo(N, _); en_mano(N)), \+ nombre_en_catalogo(N).
+
+error_mazo(mano_no_mostro(N)) :-
+    en_mano(N), conjuro(N).
+
+mazo_valido :-
+    errores_mazo([]).
+
 limpiar_mazo :-
     retractall(mostro(_, _, _, _)),
     retractall(conjuro(_)),

@@ -56,3 +56,35 @@ str_a_token(String, Atom) :-
 consulta(ternas(M))     --> [ternas, con, M], { atom(M) }.
 consulta(puentes(M, B)) --> [puentes, de, M, a, B], { atom(M), atom(B) }.
 consulta(cadena(X, Y))  --> [cadena, de, X, a, Y], { atom(X), atom(Y) }.
+consulta(cartas(Cond))  --> [cartas, con], cond_o(Cond).
+consulta(cuantas(Cond)) --> cuantas_tok, [cartas, con], cond_o(Cond).
+
+cuantas_tok --> ['cuántas'].
+cuantas_tok --> [cuantas].
+
+cond_o(A o B) --> cond_y(A), [o], cond_o(B).
+cond_o(A)     --> cond_y(A).
+
+cond_y(A y B) --> cond_no(A), [y], cond_y(B).
+cond_y(A)     --> cond_no(A).
+
+cond_no(no A) --> [no], cond_no(A).
+cond_no(A)    --> cond_simple(A).
+
+cond_simple(Car > Val) --> car_tok(Car), [mayor, que], valor_tok(Val).
+cond_simple(Car < Val) --> car_tok(Car), [menor, que], valor_tok(Val).
+cond_simple(Car = Val) --> car_tok(Car), valor_tok(Val).
+
+car_tok(nivel)    --> [nivel].
+car_tok(atributo) --> [atributo].
+car_tok(poder)    --> [poder].
+
+valor_tok(Val) --> [Val], { number(Val) }.
+valor_tok(Val) --> [Val], { atom(Val), \+ palabra_reservada(Val) }.
+
+palabra_reservada(y).
+palabra_reservada(o).
+palabra_reservada(no).
+palabra_reservada(mayor).
+palabra_reservada(menor).
+palabra_reservada(que).

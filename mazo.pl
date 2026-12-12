@@ -6,6 +6,35 @@
 cargar_mazo(Archivo) :- 
     limpiar_mazo, setup_call_cleanup(open(Archivo, read, Stream), leer_hechos(Stream), close(Stream)).
 
+errores_mazo(Es) :-
+    findall(E, error_mazo(E), Todos), sort(Todos, Es).
+
+nombre_en_catalogo(N) :- mostro(N, _, _, _).
+nombre_en_catalogo(N) :- conjuro(N).
+
+atributo_valido(agua).
+atributo_valido(fuego).
+atributo_valido(viento).
+atributo_valido(tierra).
+atributo_valido(luz).
+atributo_valido(oscuridad).
+atributo_valido(divino).
+
+error_mazo(duplicada(N)) :-
+    nombre_en_catalogo(N),
+    findall(1, nombre_en_catalogo(N), Apariciones),
+    length(Apariciones, Cringe),
+    Cringe >= 2.
+
+error_mazo(nivel_invalido(N, V)) :-
+    mostro(N, V, _, _), \+ (integer(V), V >= 1, V =< 12).
+
+error_mazo(poder_invalido(N, V)) :-
+    mostro(N, _, _, V), \+ (integer(V), V >= 0, 0 =:= V mod 50).
+
+error_mazo(atributo_invalido(N, V)) :-
+    mostro(N, _, V, _), \+ atributo_valido(V).
+
 limpiar_mazo :-
     retractall(mostro(_, _, _, _)),
     retractall(conjuro(_)),

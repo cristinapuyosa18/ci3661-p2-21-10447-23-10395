@@ -53,6 +53,15 @@ error_mazo(mano_no_mostro(N)) :-
 mazo_valido :-
     errores_mazo([]).
 
+guardar_mazo(Archivo) :-
+    setup_call_cleanup(open(Archivo, write, Stream), escribir_hechos(Stream), close(Stream)).
+
+escribir_hechos(Stream) :-
+    forall(mostro(N, Niv, Atr, Pod), format(Stream, '~q.~n', [mostro(N, Niv, Atr, Pod)])),
+    forall(conjuro(N), format(Stream, '~q.~n', [conjuro(N)])),
+    forall(en_mazo(N, C), format(Stream, '~q.~n', [en_mazo(N, C)])),
+    forall(en_mano(N), format(Stream, '~q.~n', [en_mano(N)])).
+
 limpiar_mazo :-
     retractall(mostro(_, _, _, _)),
     retractall(conjuro(_)),

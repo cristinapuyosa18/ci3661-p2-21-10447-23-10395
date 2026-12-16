@@ -26,3 +26,42 @@ terna(M, P, B) :-
     compatibles(M, P),
     en_mazo(B, _),
     compatibles(P, B).
+
+% mundo_chiquito
+% Imprime todas las ternas, una por linea, sin repetidos y en orden lexicografico
+mundo_chiquito :-
+    findall(t(M, P, B), terna(M, P, B), Todas),
+    sort(Todas, Ternas),
+    forall(member(t(M, P, B), Ternas),
+           format("~w ~w ~w~n", [M, P, B])).
+
+% puentes(+M, +B, -Ps)
+% Ps es la lista ordenada y sin repetidos de los mostros del mazo que sirven de puente entre M y B
+puentes(M, B, Ps) :-
+    findall(P, (en_mazo(P, _), compatibles(M, P), compatibles(P, B) ), Candidatos),
+    sort(Candidatos, Ps).
+
+% cadena_minima(+X, +Y, -Cadena)
+% Camino mas corto de X a Y por mostros del catalogo, cada par consecutivo
+% compatible (busqueda en anchura)
+cadena_minima(X, Y, Cadena) :-
+    mostro(X, _, _, _),
+    mostro(Y, _, _, _),
+    !,   % VERDE: solo descarta soluciones repetidas si el catalogo repite un nombre
+    bfs([[X]], [X], Y, CaminoRev),
+    reverse(CaminoRev, Cadena).
+
+% bfs(+Cola, +Vistos, +Y, -CaminoRev)
+% Caso base: el primer camino de la cola ya termina en Y
+bfs([[Y|Resto]|_], _, Y, [Y|Resto]) :-
+    !.   % ROJO: sin el corte, al retroceder se usaria la clausula siguiente y se
+         % seguirian buscando caminos mas largos hasta Y (cambiaria el resultado)
+         
+bfs([[Actual|Resto]|Cola], Vistos, Y, Camino) :-
+    findall(S, ( compatibles(Actual, S), \+ member(S, Vistos) ), Candidatos),
+    sort(Candidatos, Sucesores),
+    append(Vistos, Sucesores, Vistos1),    
+    findall([S, Actual|Resto], member(S, Sucesores), Nuevos),
+    append(Cola, Nuevos, Cola1),            
+    bfs(Cola1, Vistos1, Y, Camino).
+    

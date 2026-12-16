@@ -17,3 +17,15 @@ ejemplo :-
 sin_copia_de_uno :-
     limpiar, catalogo,
     assertz(en_mazo(dos,1)), assertz(en_mazo(tres,1)), assertz(en_mano(uno)).
+    
+con_conjuro :-
+    ejemplo,
+    assertz(conjuro(mundo_chiquito)),
+    assertz(en_mazo(mundo_chiquito,3)), assertz(en_mano(mundo_chiquito)).
+
+con_cadena :-
+    ejemplo,
+    assertz(mostro(cuatro, 9, agua,   2500)),
+    assertz(mostro(cinco,  1, fuego,   100)).
+
+ternas(L) :- findall(t(M,P,B), terna(M,P,B), L0), sort(L0, L).

@@ -7,4 +7,4 @@
 :- op(950, xfy, y).
 :- op(960, xfy, o).
 
-:- [nucleo]. 
+:- ensure_loaded([nucleo, mazo, consultas]).

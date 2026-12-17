@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- dynamic mostro/4.
 
 :- op(900, fy, no).

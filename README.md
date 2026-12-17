@@ -43,7 +43,7 @@ La primera línea quiere decir: se revela `dos` de la mano, se usa `tres` como p
 
 ## Cómo usarlo
 
-Hace falta SWI-Prolog 9. Desde la raíz del repositorio se abre el programa, se carga un mazo y se piden las jugadas:
+Hace falta SWI-Prolog 9 o superior (lo probamos con la 9.0.4 y con la 11.0.1). Desde la raíz del repositorio se abre el programa, se carga un mazo y se piden las jugadas:
 
 ```
 swipl mundo_chiquito.pl
@@ -55,7 +55,7 @@ Para cargar un mazo reemplazando el anterior se usa `cargar_mazo('mazos/mitakiha
 
 ## Cómo correr las pruebas
 
-Nuestras pruebas con plunit están en `pruebas.pl`, y las pruebas públicas del profesor en `pruebas_proyecto2.pl`:
+Nuestras pruebas con plunit están en `pruebas.pl`, y las pruebas públicas del profesor en `pruebas_proyecto2.pl`. Ambas se corren desde la raíz del repositorio:
 
 ```
 swipl -g run_tests -t halt pruebas.pl
@@ -64,6 +64,6 @@ swipl -g run_tests -t halt pruebas_proyecto2.pl
 
 ## Estructura del repositorio
 
-`mundo_chiquito.pl` es el punto de entrada: declara los hechos dinámicos y los operadores, y carga los demás archivos de código. `nucleo.pl` tiene las jugadas de Mundo Chiquito (`compatibles/2`, `terna/3`, `mundo_chiquito/0`, `puentes/3`) y la búsqueda en anchura (`cadena_minima/3`). `mazo.pl` contiene la validación y la carga y guardado de mazos, y `consultas.pl` los operadores, la evaluación de condiciones (`cartas/2`) y el reconocimiento de consultas en español (`leer_consulta/2`).
+`mundo_chiquito.pl` es el punto de entrada: declara los hechos dinámicos y los operadores, y carga los demás archivos de código. `nucleo.pl` tiene las jugadas de Mundo Chiquito (`compatibles/2`, `terna/3`, `mundo_chiquito/0`, `puentes/3`) y la búsqueda en anchura (`cadena_minima/3`). `mazo.pl` contiene la validación (`errores_mazo/1`, `mazo_valido/0`) y la carga y guardado de mazos, y `consultas.pl` los operadores, la evaluación de condiciones (`cartas/2`) y el reconocimiento de consultas en español (`leer_consulta/2`).
 
 La carpeta `mazos/` guarda los mazos: `mitakihara.pl` es el mazo válido de ejemplo del profesor, `invalido_validacion.pl` es el mazo con errores para probar la validación, y `clash_royale_christian.pl` es nuestro mazo propio. `pruebas.pl` reúne nuestras pruebas, y `pruebas_proyecto2.pl` son las públicas del profesor. `DECISIONES.md` explica las decisiones de diseño, e `IA.md` registra el uso de inteligencia artificial.

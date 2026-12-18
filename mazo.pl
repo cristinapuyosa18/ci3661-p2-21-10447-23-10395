@@ -4,7 +4,7 @@
 :- dynamic en_mano/1.
 
 cargar_mazo(Archivo) :- 
-    limpiar_mazo, setup_call_cleanup(open(Archivo, read, Stream), leer_hechos(Stream), close(Stream)).
+    limpiar_mazo, setup_call_cleanup(open(Archivo, read, Stream, [encoding(utf8)]), leer_hechos(Stream), close(Stream)).
 
 errores_mazo(Es) :-
     findall(E, error_mazo(E), Todos), sort(Todos, Es).
@@ -54,7 +54,7 @@ mazo_valido :-
     errores_mazo([]).
 
 guardar_mazo(Archivo) :-
-    setup_call_cleanup(open(Archivo, write, Stream), escribir_hechos(Stream), close(Stream)).
+    setup_call_cleanup(open(Archivo, write, Stream, [encoding(utf8)]), escribir_hechos(Stream), close(Stream)).
 
 escribir_hechos(Stream) :-
     forall(mostro(N, Niv, Atr, Pod), format(Stream, '~q.~n', [mostro(N, Niv, Atr, Pod)])),

@@ -1,3 +1,4 @@
+:- encoding(utf8).
 :- [mundo_chiquito].
 :- use_module(library(plunit)).
 

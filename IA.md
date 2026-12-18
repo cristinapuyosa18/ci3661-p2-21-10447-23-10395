@@ -4,7 +4,7 @@ Proyecto 2 — Mundo Chiquito en Prolog (CI-3661, Laboratorio de Lenguajes de Pr
 
 ## Resumen
 
-Durante el proyecto usamos una herramienta de IA (Claude) como apoyo en cuatro frentes: la redacción de la documentación, la depuración del código, la escritura de las pruebas y la consulta de conceptos de Prolog. La IA no sustituyó el diseño ni la implementación. La estructura del código, la representación de la base de conocimiento y las decisiones que se justifican en `DECISIONES.md` son nuestras, y revisamos y ejecutamos nosotros todo lo que la herramienta sugirió antes de incorporarlo.
+Durante el proyecto usamos una herramienta de IA (Claude y Gemini) como apoyo en cuatro frentes: la redacción de la documentación, la depuración del código, la escritura de las pruebas y la consulta de conceptos de Prolog. La IA no sustituyó el diseño ni la implementación. La estructura del código, la representación de la base de conocimiento y las decisiones que se justifican en `DECISIONES.md` son nuestras, y revisamos y ejecutamos nosotros todo lo que la herramienta sugirió antes de incorporarlo.
 
 ## Documentación
 

@@ -22,7 +22,7 @@ La IA colaboró en la escritura de las pruebas de `nucleo.pl` y de `mundo_chiqui
 
 - El framework de pruebas unitarias `plunit`: Consultamos los bloques `:- begin_tests(nucleo).` y `:- end_tests(nucleo).`, y la forma `test(nombre, [opciones])` con opciones como `setup(...)`, `nondet`, `true(...)` y `fail`. También consultamos las utilidades que usamos dentro de las pruebas y del programa: `with_output_to(string(S), ...)` para capturar la salida impresa, `split_string/4`, `length/2` y `memberchk/2`.
 
-- Las directivas de archivo: `:- encoding(utf8).`, para que los nombres con tildes se lean bien, y la carga de un archivo desde otro con `:- [nucleo].`. La directiva `:- dynamic ...` 
+- Las directivas de archivo: `:- encoding(utf8).`, para que los nombres con tildes se lean bien, y la carga de un archivo desde otro con `:- ensure_loaded([nucleo, mazo, consultas]).`. La directiva `:- dynamic ...` 
 
 - Comparación estricta e igualdad aritmética: Los operadores `==` y `\==` comparan identidad estructural sin unificar, y los usamos en `coincide/3` y `compatibles/2`. El operador `=:=` evalúa aritméticamente ambos lados, como en `X + Y + Z =:= 1`.
 
